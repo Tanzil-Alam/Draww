@@ -34,6 +34,29 @@
 
     ctx.fillStyle = "white";
     ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+    var isDrawing = false;
+    var brushColor = "rgb(62, 141, 210)";
+    var brushSize = 4;
+
+    canvas.onmousedown = function (e) {
+        isDrawing = true;
+        ctx.beginPath();
+        ctx.moveTo(e.offsetX, e.offsetY);
+    };
+
+    canvas.onmousemove = function (e) {
+        if (!isDrawing) return;
+        ctx.strokeStyle = brushColor;
+        ctx.lineWidth = brushSize;
+        ctx.lineCap = "round";
+        ctx.lineTo(e.offsetX, e.offsetY);
+        ctx.stroke();
+    };
+
+    canvas.onmouseup = function () {
+        isDrawing = false;
+    };
 </script>
 
 </html> <!--Code is Ended, Byee.-->
