@@ -20,6 +20,16 @@
 
     <br>
 
+    <!-- Color Controls -->
+    <div style="Position: relative; text-align: center; color: rgb(62, 141, 210);">
+        <P>
+            Color:
+            <input id="colorPicker" type="color" value="#3e8dd2" onchange="changeColor(this.value)">
+        </P>
+    </div>
+
+    <br>
+
     <!-- Drawing Canvas -->
     <div style="Position: relative; text-align: center;">
         <canvas id="drawBoard" width="750" height="420"
@@ -38,6 +48,10 @@
     var isDrawing = false;
     var brushColor = "rgb(62, 141, 210)";
     var brushSize = 4;
+
+    function changeColor(val) {
+        brushColor = val;
+    }
 
     canvas.onmousedown = function (e) {
         isDrawing = true;
