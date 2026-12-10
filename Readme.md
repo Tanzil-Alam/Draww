@@ -37,3 +37,15 @@ A clean, lightweight, single-file browser drawing studio built with pure HTML5 C
 1. Clone or download this repository:
    ```bash
    git clone [https://github.com/Tanzil-Alam/simple-draw.git](https://github.com/Tanzil-Alam/simple-draw.git)
+
+## AI Usage
+
+I Used AI a Little bit in Javascript. But its so less, It can be like 2-4% Or less.
+
+# Demo 
+
+For Watching the demo, go to - https://tanzil-alam.github.io/Draww/
+
+# Image
+
+<img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/60f8fdb5-baaf-4a7c-aeda-640e52fca031" />
