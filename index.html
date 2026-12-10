@@ -44,6 +44,8 @@
                 style="color: rgb(62, 141, 210); background: none; border: 1px solid rgb(62, 141, 210); padding: 4px 12px; cursor: pointer; margin-left: 12px;">Pen</button>
             <button onclick="useEraser()"
                 style="color: rgb(62, 141, 210); background: none; border: 1px solid rgb(62, 141, 210); padding: 4px 12px; cursor: pointer; margin-left: 6px;">Eraser</button>
+            <button onclick="undoStroke()"
+                style="color: rgb(62, 141, 210); background: none; border: 1px solid rgb(62, 141, 210); padding: 4px 12px; cursor: pointer; margin-left: 6px;">Undo</button>
             <button onclick="clearBoard()"
                 style="color: rgb(62, 141, 210); background: none; border: 1px solid rgb(62, 141, 210); padding: 4px 12px; cursor: pointer; margin-left: 6px;">Clear
                 Canvas</button>
@@ -67,9 +69,21 @@
     ctx.fillStyle = "white";
     ctx.fillRect(0, 0, canvas.width, canvas.height);
 
+    var history = [ctx.getImageData(0, 0, canvas.width, canvas.height)];
     var isDrawing = false;
     var brushColor = "rgb(62, 141, 210)";
     var brushSize = 4;
+
+    function saveState() {
+        history.push(ctx.getImageData(0, 0, canvas.width, canvas.height));
+    }
+
+    function undoStroke() {
+        if (history.length > 1) {
+            history.pop();
+            ctx.putImageData(history[history.length - 1], 0, 0);
+        }
+    }
 
     function changeColor(val) {
         brushColor = val;
@@ -96,6 +110,7 @@
     function clearBoard() {
         ctx.fillStyle = "white";
         ctx.fillRect(0, 0, canvas.width, canvas.height);
+        saveState();
     }
 
     canvas.onmousedown = function (e) {
@@ -114,11 +129,17 @@
     };
 
     canvas.onmouseup = function () {
-        isDrawing = false;
+        if (isDrawing) {
+            isDrawing = false;
+            saveState();
+        }
     };
 
     canvas.onmouseleave = function () {
-        isDrawing = false;
+        if (isDrawing) {
+            isDrawing = false;
+            saveState();
+        }
     };
 </script>
 
