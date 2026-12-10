@@ -20,7 +20,7 @@
 
     <br>
 
-    <!-- Color Controls -->
+    <!-- Color and Brush Controls -->
     <div style="Position: relative; text-align: center; color: rgb(62, 141, 210);">
         <P>
             Color:
@@ -35,6 +35,11 @@
                 style="background-color: #43a047; border: 1px solid rgb(62, 141, 210); width: 22px; height: 22px; cursor: pointer;"></button>
             <button onclick="setPreset('#fdd835')"
                 style="background-color: #fdd835; border: 1px solid rgb(62, 141, 210); width: 22px; height: 22px; cursor: pointer;"></button>
+        </P>
+        <P>
+            Brush Size:
+            <input id="sizeSlider" type="range" min="1" max="40" value="4" oninput="changeSize(this.value)">
+            <span id="sizeLabel">4</span>PX
         </P>
     </div>
 
@@ -66,6 +71,11 @@
     function setPreset(hex) {
         brushColor = hex;
         document.getElementById("colorPicker").value = hex;
+    }
+
+    function changeSize(val) {
+        brushSize = parseInt(val, 10);
+        document.getElementById("sizeLabel").innerText = brushSize;
     }
 
     canvas.onmousedown = function (e) {
