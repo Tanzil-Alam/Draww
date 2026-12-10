@@ -40,6 +40,7 @@
             </label>
             <span style="margin-left: 14px;">BG:</span>
             <input id="bgPicker" type="color" value="#ffffff" onchange="changeBgColor(this.value)">
+            <span style="margin-left: 14px;">Tool: <strong id="toolLabel">PEN</strong></span>
         </P>
         <P>
             Brush Size:
@@ -86,6 +87,12 @@
             style="border: 2px solid rgb(62, 141, 210); background-color: white; cursor: crosshair;"></canvas>
     </div>
 
+    <br>
+
+    <div style="Position: relative; text-align: center; color: rgb(62, 141, 210);">
+        <P>SHORTCUTS: CTRL+Z TO UNDO | CTRL+Y TO REDO | CLICK CANVAS WITH TEXT OR PICKER</P>
+    </div>
+
 </body>
 
 <script>
@@ -105,6 +112,10 @@
     var startX = 0;
     var startY = 0;
     var snapshot = null;
+
+    function updateToolLabel() {
+        document.getElementById("toolLabel").innerText = currentTool.toUpperCase();
+    }
 
     function saveState() {
         history.push(ctx.getImageData(0, 0, canvas.width, canvas.height));
@@ -140,6 +151,7 @@
         brushColor = val;
         if (currentTool === "eraser") {
             currentTool = "pen";
+            updateToolLabel();
         }
     }
 
@@ -148,6 +160,7 @@
         document.getElementById("colorPicker").value = hex;
         if (currentTool === "eraser") {
             currentTool = "pen";
+            updateToolLabel();
         }
     }
 
@@ -159,50 +172,60 @@
     function usePen() {
         currentTool = "pen";
         brushColor = document.getElementById("colorPicker").value;
+        updateToolLabel();
     }
 
     function useMarker() {
         currentTool = "marker";
         brushColor = document.getElementById("colorPicker").value;
+        updateToolLabel();
     }
 
     function useSpray() {
         currentTool = "spray";
         brushColor = document.getElementById("colorPicker").value;
+        updateToolLabel();
     }
 
     function useLine() {
         currentTool = "line";
         brushColor = document.getElementById("colorPicker").value;
+        updateToolLabel();
     }
 
     function useRect() {
         currentTool = "rect";
         brushColor = document.getElementById("colorPicker").value;
+        updateToolLabel();
     }
 
     function useCircle() {
         currentTool = "circle";
         brushColor = document.getElementById("colorPicker").value;
+        updateToolLabel();
     }
 
     function useFill() {
         currentTool = "fill";
         brushColor = document.getElementById("colorPicker").value;
+        updateToolLabel();
     }
 
     function useText() {
         currentTool = "text";
         brushColor = document.getElementById("colorPicker").value;
+        updateToolLabel();
     }
 
     function usePicker() {
         currentTool = "picker";
+        updateToolLabel();
     }
 
     function useEraser() {
         currentTool = "eraser";
         brushColor = bgColor;
+        updateToolLabel();
     }
 
     function rgbToHex(r, g, b) {
@@ -284,12 +307,23 @@
         link.click();
     }
 
+    document.addEventListener("keydown", function (e) {
+        if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "z") {
+            e.preventDefault();
+            undoStroke();
+        } else if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "y") {
+            e.preventDefault();
+            redoStroke();
+        }
+    });
+
     canvas.onmousedown = function (e) {
         if (currentTool === "picker") {
             var pixel = ctx.getImageData(e.offsetX, e.offsetY, 1, 1).data;
             var pickedHex = rgbToHex(pixel[0], pixel[1], pixel[2]);
             setPreset(pickedHex);
             currentTool = "pen";
+            updateToolLabel();
             return;
         }
         if (currentTool === "fill") {
