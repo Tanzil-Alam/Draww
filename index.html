@@ -1,3 +1,4 @@
+\
 <!DOCTYPE html>
 <html lang="en">
 
@@ -53,6 +54,8 @@
                 style="color: rgb(62, 141, 210); background: none; border: 1px solid rgb(62, 141, 210); padding: 4px 12px; cursor: pointer; margin-left: 6px;">Circle</button>
             <button onclick="useFill()"
                 style="color: rgb(62, 141, 210); background: none; border: 1px solid rgb(62, 141, 210); padding: 4px 12px; cursor: pointer; margin-left: 6px;">Fill</button>
+            <button onclick="useText()"
+                style="color: rgb(62, 141, 210); background: none; border: 1px solid rgb(62, 141, 210); padding: 4px 12px; cursor: pointer; margin-left: 6px;">Text</button>
             <button onclick="useEraser()"
                 style="color: rgb(62, 141, 210); background: none; border: 1px solid rgb(62, 141, 210); padding: 4px 12px; cursor: pointer; margin-left: 6px;">Eraser</button>
             <button onclick="undoStroke()"
@@ -160,6 +163,11 @@
         brushColor = document.getElementById("colorPicker").value;
     }
 
+    function useText() {
+        currentTool = "text";
+        brushColor = document.getElementById("colorPicker").value;
+    }
+
     function useEraser() {
         currentTool = "eraser";
         brushColor = "white";
@@ -228,6 +236,17 @@
         if (currentTool === "fill") {
             floodFill(Math.floor(e.offsetX), Math.floor(e.offsetY), hexToRgb(brushColor));
             saveState();
+            return;
+        }
+        if (currentTool === "text") {
+            var userText = prompt("Enter text to place on canvas:");
+            if (userText && userText.trim() !== "") {
+                var fontSize = Math.max(14, brushSize * 3);
+                ctx.fillStyle = brushColor;
+                ctx.font = fontSize + "px Arial, sans-serif";
+                ctx.fillText(userText, e.offsetX, e.offsetY);
+                saveState();
+            }
             return;
         }
         isDrawing = true;
