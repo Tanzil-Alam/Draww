@@ -46,6 +46,8 @@
                 style="color: rgb(62, 141, 210); background: none; border: 1px solid rgb(62, 141, 210); padding: 4px 12px; cursor: pointer; margin-left: 6px;">Line</button>
             <button onclick="useRect()"
                 style="color: rgb(62, 141, 210); background: none; border: 1px solid rgb(62, 141, 210); padding: 4px 12px; cursor: pointer; margin-left: 6px;">Rect</button>
+            <button onclick="useCircle()"
+                style="color: rgb(62, 141, 210); background: none; border: 1px solid rgb(62, 141, 210); padding: 4px 12px; cursor: pointer; margin-left: 6px;">Circle</button>
             <button onclick="useEraser()"
                 style="color: rgb(62, 141, 210); background: none; border: 1px solid rgb(62, 141, 210); padding: 4px 12px; cursor: pointer; margin-left: 6px;">Eraser</button>
             <button onclick="undoStroke()"
@@ -143,6 +145,11 @@
         brushColor = document.getElementById("colorPicker").value;
     }
 
+    function useCircle() {
+        currentTool = "circle";
+        brushColor = document.getElementById("colorPicker").value;
+    }
+
     function useEraser() {
         currentTool = "eraser";
         brushColor = "white";
@@ -185,6 +192,15 @@
         } else if (currentTool === "rect") {
             ctx.putImageData(snapshot, 0, 0);
             ctx.strokeRect(startX, startY, e.offsetX - startX, e.offsetY - startY);
+        } else if (currentTool === "circle") {
+            ctx.putImageData(snapshot, 0, 0);
+            var rx = Math.abs(e.offsetX - startX) / 2;
+            var ry = Math.abs(e.offsetY - startY) / 2;
+            var cx = Math.min(startX, e.offsetX) + rx;
+            var cy = Math.min(startY, e.offsetY) + ry;
+            ctx.beginPath();
+            ctx.ellipse(cx, cy, rx, ry, 0, 0, Math.PI * 2);
+            ctx.stroke();
         } else {
             ctx.lineTo(e.offsetX, e.offsetY);
             ctx.stroke();
