@@ -44,6 +44,8 @@
                 style="color: rgb(62, 141, 210); background: none; border: 1px solid rgb(62, 141, 210); padding: 4px 12px; cursor: pointer; margin-left: 12px;">Pen</button>
             <button onclick="useLine()"
                 style="color: rgb(62, 141, 210); background: none; border: 1px solid rgb(62, 141, 210); padding: 4px 12px; cursor: pointer; margin-left: 6px;">Line</button>
+            <button onclick="useRect()"
+                style="color: rgb(62, 141, 210); background: none; border: 1px solid rgb(62, 141, 210); padding: 4px 12px; cursor: pointer; margin-left: 6px;">Rect</button>
             <button onclick="useEraser()"
                 style="color: rgb(62, 141, 210); background: none; border: 1px solid rgb(62, 141, 210); padding: 4px 12px; cursor: pointer; margin-left: 6px;">Eraser</button>
             <button onclick="undoStroke()"
@@ -136,6 +138,11 @@
         brushColor = document.getElementById("colorPicker").value;
     }
 
+    function useRect() {
+        currentTool = "rect";
+        brushColor = document.getElementById("colorPicker").value;
+    }
+
     function useEraser() {
         currentTool = "eraser";
         brushColor = "white";
@@ -175,6 +182,9 @@
             ctx.moveTo(startX, startY);
             ctx.lineTo(e.offsetX, e.offsetY);
             ctx.stroke();
+        } else if (currentTool === "rect") {
+            ctx.putImageData(snapshot, 0, 0);
+            ctx.strokeRect(startX, startY, e.offsetX - startX, e.offsetY - startY);
         } else {
             ctx.lineTo(e.offsetX, e.offsetY);
             ctx.stroke();
