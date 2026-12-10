@@ -38,6 +38,8 @@
             <label style="margin-left: 12px; cursor: pointer;">
                 <input id="fillCheck" type="checkbox"> Fill Shape
             </label>
+            <span style="margin-left: 14px;">BG:</span>
+            <input id="bgPicker" type="color" value="#ffffff" onchange="changeBgColor(this.value)">
         </P>
         <P>
             Brush Size:
@@ -90,7 +92,8 @@
     var canvas = document.getElementById("drawBoard");
     var ctx = canvas.getContext("2d");
 
-    ctx.fillStyle = "white";
+    var bgColor = "#ffffff";
+    ctx.fillStyle = bgColor;
     ctx.fillRect(0, 0, canvas.width, canvas.height);
 
     var history = [ctx.getImageData(0, 0, canvas.width, canvas.height)];
@@ -121,6 +124,16 @@
             history.push(nextState);
             ctx.putImageData(nextState, 0, 0);
         }
+    }
+
+    function changeBgColor(val) {
+        bgColor = val;
+        ctx.fillStyle = bgColor;
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+        if (currentTool === "eraser") {
+            brushColor = bgColor;
+        }
+        saveState();
     }
 
     function changeColor(val) {
@@ -189,7 +202,7 @@
 
     function useEraser() {
         currentTool = "eraser";
-        brushColor = "white";
+        brushColor = bgColor;
     }
 
     function rgbToHex(r, g, b) {
@@ -259,7 +272,7 @@
     }
 
     function clearBoard() {
-        ctx.fillStyle = "white";
+        ctx.fillStyle = bgColor;
         ctx.fillRect(0, 0, canvas.width, canvas.height);
         saveState();
     }
