@@ -42,6 +42,8 @@
             <span id="sizeLabel">4</span>PX
             <button onclick="usePen()"
                 style="color: rgb(62, 141, 210); background: none; border: 1px solid rgb(62, 141, 210); padding: 4px 12px; cursor: pointer; margin-left: 12px;">Pen</button>
+            <button onclick="useLine()"
+                style="color: rgb(62, 141, 210); background: none; border: 1px solid rgb(62, 141, 210); padding: 4px 12px; cursor: pointer; margin-left: 6px;">Line</button>
             <button onclick="useEraser()"
                 style="color: rgb(62, 141, 210); background: none; border: 1px solid rgb(62, 141, 210); padding: 4px 12px; cursor: pointer; margin-left: 6px;">Eraser</button>
             <button onclick="undoStroke()"
@@ -79,6 +81,10 @@
     var isDrawing = false;
     var brushColor = "rgb(62, 141, 210)";
     var brushSize = 4;
+    var currentTool = "pen";
+    var startX = 0;
+    var startY = 0;
+    var snapshot = null;
 
     function saveState() {
         history.push(ctx.getImageData(0, 0, canvas.width, canvas.height));
@@ -102,11 +108,17 @@
 
     function changeColor(val) {
         brushColor = val;
+        if (currentTool === "eraser") {
+            currentTool = "pen";
+        }
     }
 
     function setPreset(hex) {
         brushColor = hex;
         document.getElementById("colorPicker").value = hex;
+        if (currentTool === "eraser") {
+            currentTool = "pen";
+        }
     }
 
     function changeSize(val) {
@@ -115,10 +127,17 @@
     }
 
     function usePen() {
+        currentTool = "pen";
+        brushColor = document.getElementById("colorPicker").value;
+    }
+
+    function useLine() {
+        currentTool = "line";
         brushColor = document.getElementById("colorPicker").value;
     }
 
     function useEraser() {
+        currentTool = "eraser";
         brushColor = "white";
     }
 
@@ -137,8 +156,11 @@
 
     canvas.onmousedown = function (e) {
         isDrawing = true;
+        startX = e.offsetX;
+        startY = e.offsetY;
+        snapshot = ctx.getImageData(0, 0, canvas.width, canvas.height);
         ctx.beginPath();
-        ctx.moveTo(e.offsetX, e.offsetY);
+        ctx.moveTo(startX, startY);
     };
 
     canvas.onmousemove = function (e) {
@@ -146,8 +168,17 @@
         ctx.strokeStyle = brushColor;
         ctx.lineWidth = brushSize;
         ctx.lineCap = "round";
-        ctx.lineTo(e.offsetX, e.offsetY);
-        ctx.stroke();
+
+        if (currentTool === "line") {
+            ctx.putImageData(snapshot, 0, 0);
+            ctx.beginPath();
+            ctx.moveTo(startX, startY);
+            ctx.lineTo(e.offsetX, e.offsetY);
+            ctx.stroke();
+        } else {
+            ctx.lineTo(e.offsetX, e.offsetY);
+            ctx.stroke();
+        }
     };
 
     canvas.onmouseup = function () {
