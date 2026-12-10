@@ -51,6 +51,9 @@
             <button onclick="clearBoard()"
                 style="color: rgb(62, 141, 210); background: none; border: 1px solid rgb(62, 141, 210); padding: 4px 12px; cursor: pointer; margin-left: 6px;">Clear
                 Canvas</button>
+            <button onclick="saveImage()"
+                style="color: rgb(62, 141, 210); background: none; border: 1px solid rgb(62, 141, 210); padding: 4px 12px; cursor: pointer; margin-left: 6px;">Save
+                PNG</button>
         </P>
     </div>
 
@@ -123,6 +126,13 @@
         ctx.fillStyle = "white";
         ctx.fillRect(0, 0, canvas.width, canvas.height);
         saveState();
+    }
+
+    function saveImage() {
+        var link = document.createElement("a");
+        link.download = "simple-draw.png";
+        link.href = canvas.toDataURL("image/png");
+        link.click();
     }
 
     canvas.onmousedown = function (e) {
