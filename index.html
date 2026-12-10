@@ -35,6 +35,9 @@
                 style="background-color: #43a047; border: 1px solid rgb(62, 141, 210); width: 22px; height: 22px; cursor: pointer;"></button>
             <button onclick="setPreset('#fdd835')"
                 style="background-color: #fdd835; border: 1px solid rgb(62, 141, 210); width: 22px; height: 22px; cursor: pointer;"></button>
+            <label style="margin-left: 12px; cursor: pointer;">
+                <input id="fillCheck" type="checkbox"> Fill Shape
+            </label>
         </P>
         <P>
             Brush Size:
@@ -179,7 +182,9 @@
 
     canvas.onmousemove = function (e) {
         if (!isDrawing) return;
+        var shouldFill = document.getElementById("fillCheck").checked;
         ctx.strokeStyle = brushColor;
+        ctx.fillStyle = brushColor;
         ctx.lineWidth = brushSize;
         ctx.lineCap = "round";
 
@@ -191,7 +196,11 @@
             ctx.stroke();
         } else if (currentTool === "rect") {
             ctx.putImageData(snapshot, 0, 0);
-            ctx.strokeRect(startX, startY, e.offsetX - startX, e.offsetY - startY);
+            if (shouldFill) {
+                ctx.fillRect(startX, startY, e.offsetX - startX, e.offsetY - startY);
+            } else {
+                ctx.strokeRect(startX, startY, e.offsetX - startX, e.offsetY - startY);
+            }
         } else if (currentTool === "circle") {
             ctx.putImageData(snapshot, 0, 0);
             var rx = Math.abs(e.offsetX - startX) / 2;
@@ -200,7 +209,11 @@
             var cy = Math.min(startY, e.offsetY) + ry;
             ctx.beginPath();
             ctx.ellipse(cx, cy, rx, ry, 0, 0, Math.PI * 2);
-            ctx.stroke();
+            if (shouldFill) {
+                ctx.fill();
+            } else {
+                ctx.stroke();
+            }
         } else {
             ctx.lineTo(e.offsetX, e.offsetY);
             ctx.stroke();
