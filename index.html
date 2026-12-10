@@ -45,6 +45,8 @@
             <span id="sizeLabel">4</span>PX
             <button onclick="usePen()"
                 style="color: rgb(62, 141, 210); background: none; border: 1px solid rgb(62, 141, 210); padding: 4px 12px; cursor: pointer; margin-left: 12px;">Pen</button>
+            <button onclick="useMarker()"
+                style="color: rgb(62, 141, 210); background: none; border: 1px solid rgb(62, 141, 210); padding: 4px 12px; cursor: pointer; margin-left: 6px;">Marker</button>
             <button onclick="useSpray()"
                 style="color: rgb(62, 141, 210); background: none; border: 1px solid rgb(62, 141, 210); padding: 4px 12px; cursor: pointer; margin-left: 6px;">Spray</button>
             <button onclick="useLine()"
@@ -143,6 +145,11 @@
 
     function usePen() {
         currentTool = "pen";
+        brushColor = document.getElementById("colorPicker").value;
+    }
+
+    function useMarker() {
+        currentTool = "marker";
         brushColor = document.getElementById("colorPicker").value;
     }
 
@@ -303,12 +310,20 @@
     canvas.onmousemove = function (e) {
         if (!isDrawing) return;
         var shouldFill = document.getElementById("fillCheck").checked;
+        ctx.globalAlpha = 1.0;
         ctx.strokeStyle = brushColor;
         ctx.fillStyle = brushColor;
         ctx.lineWidth = brushSize;
         ctx.lineCap = "round";
 
-        if (currentTool === "spray") {
+        if (currentTool === "marker") {
+            ctx.globalAlpha = 0.25;
+            ctx.lineWidth = Math.max(12, brushSize * 2);
+            ctx.lineCap = "square";
+            ctx.lineTo(e.offsetX, e.offsetY);
+            ctx.stroke();
+            ctx.globalAlpha = 1.0;
+        } else if (currentTool === "spray") {
             sprayDots(e.offsetX, e.offsetY);
         } else if (currentTool === "line") {
             ctx.putImageData(snapshot, 0, 0);
@@ -345,6 +360,7 @@
     canvas.onmouseup = function () {
         if (isDrawing) {
             isDrawing = false;
+            ctx.globalAlpha = 1.0;
             saveState();
         }
     };
@@ -352,6 +368,7 @@
     canvas.onmouseleave = function () {
         if (isDrawing) {
             isDrawing = false;
+            ctx.globalAlpha = 1.0;
             saveState();
         }
     };
