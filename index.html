@@ -51,6 +51,8 @@
                 style="color: rgb(62, 141, 210); background: none; border: 1px solid rgb(62, 141, 210); padding: 4px 12px; cursor: pointer; margin-left: 6px;">Rect</button>
             <button onclick="useCircle()"
                 style="color: rgb(62, 141, 210); background: none; border: 1px solid rgb(62, 141, 210); padding: 4px 12px; cursor: pointer; margin-left: 6px;">Circle</button>
+            <button onclick="useFill()"
+                style="color: rgb(62, 141, 210); background: none; border: 1px solid rgb(62, 141, 210); padding: 4px 12px; cursor: pointer; margin-left: 6px;">Fill</button>
             <button onclick="useEraser()"
                 style="color: rgb(62, 141, 210); background: none; border: 1px solid rgb(62, 141, 210); padding: 4px 12px; cursor: pointer; margin-left: 6px;">Eraser</button>
             <button onclick="undoStroke()"
@@ -86,7 +88,7 @@
     var history = [ctx.getImageData(0, 0, canvas.width, canvas.height)];
     var redoStack = [];
     var isDrawing = false;
-    var brushColor = "rgb(62, 141, 210)";
+    var brushColor = "#3e8dd2";
     var brushSize = 4;
     var currentTool = "pen";
     var startX = 0;
@@ -153,9 +155,60 @@
         brushColor = document.getElementById("colorPicker").value;
     }
 
+    function useFill() {
+        currentTool = "fill";
+        brushColor = document.getElementById("colorPicker").value;
+    }
+
     function useEraser() {
         currentTool = "eraser";
         brushColor = "white";
+    }
+
+    function hexToRgb(hex) {
+        var clean = hex.replace("#", "");
+        return [
+            parseInt(clean.substring(0, 2), 16),
+            parseInt(clean.substring(2, 4), 16),
+            parseInt(clean.substring(4, 6), 16)
+        ];
+    }
+
+    function floodFill(x, y, fillRgb) {
+        var imgData = ctx.getImageData(0, 0, canvas.width, canvas.height);
+        var data = imgData.data;
+        var w = canvas.width;
+        var h = canvas.height;
+        var startIdx = (y * w + x) * 4;
+        var sr = data[startIdx];
+        var sg = data[startIdx + 1];
+        var sb = data[startIdx + 2];
+
+        if (sr === fillRgb[0] && sg === fillRgb[1] && sb === fillRgb[2]) return;
+
+        var stack = [[x, y]];
+        while (stack.length > 0) {
+            var pos = stack.pop();
+            var px = pos[0];
+            var py = pos[1];
+            if (px < 0 || px >= w || py < 0 || py >= h) continue;
+
+            var idx = (py * w + px) * 4;
+            if (Math.abs(data[idx] - sr) <= 25 &&
+                Math.abs(data[idx + 1] - sg) <= 25 &&
+                Math.abs(data[idx + 2] - sb) <= 25) {
+                data[idx] = fillRgb[0];
+                data[idx + 1] = fillRgb[1];
+                data[idx + 2] = fillRgb[2];
+                data[idx + 3] = 255;
+
+                stack.push([px + 1, py]);
+                stack.push([px - 1, py]);
+                stack.push([px, py + 1]);
+                stack.push([px, py - 1]);
+            }
+        }
+        ctx.putImageData(imgData, 0, 0);
     }
 
     function clearBoard() {
@@ -172,6 +225,11 @@
     }
 
     canvas.onmousedown = function (e) {
+        if (currentTool === "fill") {
+            floodFill(Math.floor(e.offsetX), Math.floor(e.offsetY), hexToRgb(brushColor));
+            saveState();
+            return;
+        }
         isDrawing = true;
         startX = e.offsetX;
         startY = e.offsetY;
