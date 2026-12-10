@@ -45,6 +45,8 @@
             <span id="sizeLabel">4</span>PX
             <button onclick="usePen()"
                 style="color: rgb(62, 141, 210); background: none; border: 1px solid rgb(62, 141, 210); padding: 4px 12px; cursor: pointer; margin-left: 12px;">Pen</button>
+            <button onclick="useSpray()"
+                style="color: rgb(62, 141, 210); background: none; border: 1px solid rgb(62, 141, 210); padding: 4px 12px; cursor: pointer; margin-left: 6px;">Spray</button>
             <button onclick="useLine()"
                 style="color: rgb(62, 141, 210); background: none; border: 1px solid rgb(62, 141, 210); padding: 4px 12px; cursor: pointer; margin-left: 6px;">Line</button>
             <button onclick="useRect()"
@@ -144,6 +146,11 @@
         brushColor = document.getElementById("colorPicker").value;
     }
 
+    function useSpray() {
+        currentTool = "spray";
+        brushColor = document.getElementById("colorPicker").value;
+    }
+
     function useLine() {
         currentTool = "line";
         brushColor = document.getElementById("colorPicker").value;
@@ -231,6 +238,19 @@
         ctx.putImageData(imgData, 0, 0);
     }
 
+    function sprayDots(x, y) {
+        var radius = Math.max(8, brushSize * 2);
+        var density = Math.max(15, brushSize * 3);
+        ctx.fillStyle = brushColor;
+        for (var i = 0; i < density; i++) {
+            var angle = Math.random() * Math.PI * 2;
+            var dist = Math.random() * radius;
+            var dx = x + Math.cos(angle) * dist;
+            var dy = y + Math.sin(angle) * dist;
+            ctx.fillRect(dx, dy, 1.5, 1.5);
+        }
+    }
+
     function clearBoard() {
         ctx.fillStyle = "white";
         ctx.fillRect(0, 0, canvas.width, canvas.height);
@@ -272,6 +292,10 @@
         startX = e.offsetX;
         startY = e.offsetY;
         snapshot = ctx.getImageData(0, 0, canvas.width, canvas.height);
+        if (currentTool === "spray") {
+            sprayDots(startX, startY);
+            return;
+        }
         ctx.beginPath();
         ctx.moveTo(startX, startY);
     };
@@ -284,7 +308,9 @@
         ctx.lineWidth = brushSize;
         ctx.lineCap = "round";
 
-        if (currentTool === "line") {
+        if (currentTool === "spray") {
+            sprayDots(e.offsetX, e.offsetY);
+        } else if (currentTool === "line") {
             ctx.putImageData(snapshot, 0, 0);
             ctx.beginPath();
             ctx.moveTo(startX, startY);
