@@ -25,6 +25,16 @@
         <P>
             Color:
             <input id="colorPicker" type="color" value="#3e8dd2" onchange="changeColor(this.value)">
+            <button onclick="setPreset('#3e8dd2')"
+                style="background-color: #3e8dd2; border: 1px solid rgb(62, 141, 210); width: 22px; height: 22px; cursor: pointer; margin-left: 6px;"></button>
+            <button onclick="setPreset('#000000')"
+                style="background-color: #000000; border: 1px solid rgb(62, 141, 210); width: 22px; height: 22px; cursor: pointer;"></button>
+            <button onclick="setPreset('#e53935')"
+                style="background-color: #e53935; border: 1px solid rgb(62, 141, 210); width: 22px; height: 22px; cursor: pointer;"></button>
+            <button onclick="setPreset('#43a047')"
+                style="background-color: #43a047; border: 1px solid rgb(62, 141, 210); width: 22px; height: 22px; cursor: pointer;"></button>
+            <button onclick="setPreset('#fdd835')"
+                style="background-color: #fdd835; border: 1px solid rgb(62, 141, 210); width: 22px; height: 22px; cursor: pointer;"></button>
         </P>
     </div>
 
@@ -51,6 +61,11 @@
 
     function changeColor(val) {
         brushColor = val;
+    }
+
+    function setPreset(hex) {
+        brushColor = hex;
+        document.getElementById("colorPicker").value = hex;
     }
 
     canvas.onmousedown = function (e) {
