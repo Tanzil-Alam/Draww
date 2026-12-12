@@ -5,420 +5,82 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Simple Draw</title>
-
+    <link rel="stylesheet" href="style.css">
 </head>
 
-<body style="font-family: Arial, sans-serif;">
-
-    <!-- Top Header -->
-    <div style="Position: relative; text-align: center; color: rgba(172, 205, 234, 0.87);">
+<body>
+    <div class="app">
         <h1>Simple Draw</h1>
-    </div>
-    <div style="Position: relative; text-align: center; color: rgb(62, 141, 210);">
-        <P>Draw Anything You Want On Canvas</P>
-    </div>
+        <div class="subhead">Draw Anything You Want On Canvas</div>
 
-    <br>
+        <div class="toolbar">
+            <div class="toolbar-row">
+                <div class="field">
+                    <span>Color</span>
+                    <input id="colorPicker" type="color" value="#3e8dd2" onchange="changeColor(this.value)">
+                </div>
+                <div class="toolbar-row" style="gap:4px;">
+                    <button class="preset" style="background:#3e8dd2;" onclick="setPreset('#3e8dd2')"
+                        title="Blue"></button>
+                    <button class="preset" style="background:#000000;" onclick="setPreset('#000000')"
+                        title="Black"></button>
+                    <button class="preset" style="background:#e53935;" onclick="setPreset('#e53935')"
+                        title="Red"></button>
+                    <button class="preset" style="background:#43a047;" onclick="setPreset('#43a047')"
+                        title="Green"></button>
+                    <button class="preset" style="background:#fdd835;" onclick="setPreset('#fdd835')"
+                        title="Yellow"></button>
+                </div>
+                <label class="field" style="cursor:pointer;">
+                    <input id="fillCheck" type="checkbox"> Fill Shape
+                </label>
+                <div class="field">
+                    <span>BG</span>
+                    <input id="bgPicker" type="color" value="#ffffff" onchange="changeBgColor(this.value)">
+                </div>
+                <div class="field">
+                    <span>Tool</span>
+                    <span class="tool-name" id="toolLabel">PEN</span>
+                </div>
+            </div>
 
-    <!-- Color and Brush Controls -->
-    <div style="Position: relative; text-align: center; color: rgb(62, 141, 210);">
-        <P>
-            Color:
-            <input id="colorPicker" type="color" value="#3e8dd2" onchange="changeColor(this.value)">
-            <button onclick="setPreset('#3e8dd2')"
-                style="background-color: #3e8dd2; border: 1px solid rgb(62, 141, 210); width: 22px; height: 22px; cursor: pointer; margin-left: 6px;"></button>
-            <button onclick="setPreset('#000000')"
-                style="background-color: #000000; border: 1px solid rgb(62, 141, 210); width: 22px; height: 22px; cursor: pointer;"></button>
-            <button onclick="setPreset('#e53935')"
-                style="background-color: #e53935; border: 1px solid rgb(62, 141, 210); width: 22px; height: 22px; cursor: pointer;"></button>
-            <button onclick="setPreset('#43a047')"
-                style="background-color: #43a047; border: 1px solid rgb(62, 141, 210); width: 22px; height: 22px; cursor: pointer;"></button>
-            <button onclick="setPreset('#fdd835')"
-                style="background-color: #fdd835; border: 1px solid rgb(62, 141, 210); width: 22px; height: 22px; cursor: pointer;"></button>
-            <label style="margin-left: 12px; cursor: pointer;">
-                <input id="fillCheck" type="checkbox"> Fill Shape
-            </label>
-            <span style="margin-left: 14px;">BG:</span>
-            <input id="bgPicker" type="color" value="#ffffff" onchange="changeBgColor(this.value)">
-            <span style="margin-left: 14px;">Tool: <strong id="toolLabel">PEN</strong></span>
-        </P>
-        <P>
-            Brush Size:
-            <input id="sizeSlider" type="range" min="1" max="40" value="4" oninput="changeSize(this.value)">
-            <span id="sizeLabel">4</span>PX
-            <button onclick="usePen()"
-                style="color: rgb(62, 141, 210); background: none; border: 1px solid rgb(62, 141, 210); padding: 4px 12px; cursor: pointer; margin-left: 12px;">Pen</button>
-            <button onclick="useMarker()"
-                style="color: rgb(62, 141, 210); background: none; border: 1px solid rgb(62, 141, 210); padding: 4px 12px; cursor: pointer; margin-left: 6px;">Marker</button>
-            <button onclick="useSpray()"
-                style="color: rgb(62, 141, 210); background: none; border: 1px solid rgb(62, 141, 210); padding: 4px 12px; cursor: pointer; margin-left: 6px;">Spray</button>
-            <button onclick="useLine()"
-                style="color: rgb(62, 141, 210); background: none; border: 1px solid rgb(62, 141, 210); padding: 4px 12px; cursor: pointer; margin-left: 6px;">Line</button>
-            <button onclick="useRect()"
-                style="color: rgb(62, 141, 210); background: none; border: 1px solid rgb(62, 141, 210); padding: 4px 12px; cursor: pointer; margin-left: 6px;">Rect</button>
-            <button onclick="useCircle()"
-                style="color: rgb(62, 141, 210); background: none; border: 1px solid rgb(62, 141, 210); padding: 4px 12px; cursor: pointer; margin-left: 6px;">Circle</button>
-            <button onclick="useFill()"
-                style="color: rgb(62, 141, 210); background: none; border: 1px solid rgb(62, 141, 210); padding: 4px 12px; cursor: pointer; margin-left: 6px;">Fill</button>
-            <button onclick="useText()"
-                style="color: rgb(62, 141, 210); background: none; border: 1px solid rgb(62, 141, 210); padding: 4px 12px; cursor: pointer; margin-left: 6px;">Text</button>
-            <button onclick="usePicker()"
-                style="color: rgb(62, 141, 210); background: none; border: 1px solid rgb(62, 141, 210); padding: 4px 12px; cursor: pointer; margin-left: 6px;">Picker</button>
-            <button onclick="useEraser()"
-                style="color: rgb(62, 141, 210); background: none; border: 1px solid rgb(62, 141, 210); padding: 4px 12px; cursor: pointer; margin-left: 6px;">Eraser</button>
-            <button onclick="undoStroke()"
-                style="color: rgb(62, 141, 210); background: none; border: 1px solid rgb(62, 141, 210); padding: 4px 12px; cursor: pointer; margin-left: 6px;">Undo</button>
-            <button onclick="redoStroke()"
-                style="color: rgb(62, 141, 210); background: none; border: 1px solid rgb(62, 141, 210); padding: 4px 12px; cursor: pointer; margin-left: 6px;">Redo</button>
-            <button onclick="clearBoard()"
-                style="color: rgb(62, 141, 210); background: none; border: 1px solid rgb(62, 141, 210); padding: 4px 12px; cursor: pointer; margin-left: 6px;">Clear
-                Canvas</button>
-            <button onclick="saveImage()"
-                style="color: rgb(62, 141, 210); background: none; border: 1px solid rgb(62, 141, 210); padding: 4px 12px; cursor: pointer; margin-left: 6px;">Save
-                PNG</button>
-        </P>
-    </div>
+            <div class="toolbar-row">
+                <div class="field">
+                    <span>Size</span>
+                    <input id="sizeSlider" type="range" min="1" max="40" value="4" oninput="changeSize(this.value)">
+                    <span class="value" id="sizeLabel">4</span>
+                    <span>PX</span>
+                </div>
+                <button class="btn tool-btn active" data-tool="pen" onclick="useTool('pen')">Pen</button>
+                <button class="btn tool-btn" data-tool="marker" onclick="useTool('marker')">Marker</button>
+                <button class="btn tool-btn" data-tool="spray" onclick="useTool('spray')">Spray</button>
+                <button class="btn tool-btn" data-tool="line" onclick="useTool('line')">Line</button>
+                <button class="btn tool-btn" data-tool="rect" onclick="useTool('rect')">Rect</button>
+                <button class="btn tool-btn" data-tool="circle" onclick="useTool('circle')">Circle</button>
+                <button class="btn tool-btn" data-tool="fill" onclick="useTool('fill')">Fill</button>
+                <button class="btn tool-btn" data-tool="text" onclick="useTool('text')">Text</button>
+                <button class="btn tool-btn" data-tool="picker" onclick="useTool('picker')">Picker</button>
+                <button class="btn tool-btn" data-tool="eraser" onclick="useTool('eraser')">Eraser</button>
+            </div>
 
-    <br>
+            <div class="toolbar-row">
+                <button class="btn" onclick="undoStroke()">Undo</button>
+                <button class="btn" onclick="redoStroke()">Redo</button>
+                <button class="btn" onclick="clearBoard()">Clear Canvas</button>
+                <button class="btn" onclick="saveImage()">Save PNG</button>
+            </div>
+        </div>
 
-    <!-- Drawing Canvas -->
-    <div style="Position: relative; text-align: center;">
-        <canvas id="drawBoard" width="750" height="420"
-            style="border: 2px solid rgb(62, 141, 210); background-color: white; cursor: crosshair;"></canvas>
+        <div class="canvas-area">
+            <canvas id="drawBoard" width="750" height="420"></canvas>
+        </div>
+
+        <div class="hints">
+            CTRL+Z Undo &nbsp;|&nbsp; CTRL+Y Redo &nbsp;|&nbsp; Click canvas with Text or Picker
+        </div>
     </div>
 
-    <br>
-
-    <div style="Position: relative; text-align: center; color: rgb(62, 141, 210);">
-        <P>SHORTCUTS: CTRL+Z TO UNDO | CTRL+Y TO REDO | CLICK CANVAS WITH TEXT OR PICKER</P>
-    </div>
-
+    <script src="script.js"></script>
 </body>
 
-<script>
-    var canvas = document.getElementById("drawBoard");
-    var ctx = canvas.getContext("2d");
-
-    var bgColor = "#ffffff";
-    ctx.fillStyle = bgColor;
-    ctx.fillRect(0, 0, canvas.width, canvas.height);
-
-    var history = [ctx.getImageData(0, 0, canvas.width, canvas.height)];
-    var redoStack = [];
-    var isDrawing = false;
-    var brushColor = "#3e8dd2";
-    var brushSize = 4;
-    var currentTool = "pen";
-    var startX = 0;
-    var startY = 0;
-    var snapshot = null;
-
-    function updateToolLabel() {
-        document.getElementById("toolLabel").innerText = currentTool.toUpperCase();
-    }
-
-    function saveState() {
-        history.push(ctx.getImageData(0, 0, canvas.width, canvas.height));
-        redoStack = [];
-    }
-
-    function undoStroke() {
-        if (history.length > 1) {
-            redoStack.push(history.pop());
-            ctx.putImageData(history[history.length - 1], 0, 0);
-        }
-    }
-
-    function redoStroke() {
-        if (redoStack.length > 0) {
-            var nextState = redoStack.pop();
-            history.push(nextState);
-            ctx.putImageData(nextState, 0, 0);
-        }
-    }
-
-    function changeBgColor(val) {
-        bgColor = val;
-        ctx.fillStyle = bgColor;
-        ctx.fillRect(0, 0, canvas.width, canvas.height);
-        if (currentTool === "eraser") {
-            brushColor = bgColor;
-        }
-        saveState();
-    }
-
-    function changeColor(val) {
-        brushColor = val;
-        if (currentTool === "eraser") {
-            currentTool = "pen";
-            updateToolLabel();
-        }
-    }
-
-    function setPreset(hex) {
-        brushColor = hex;
-        document.getElementById("colorPicker").value = hex;
-        if (currentTool === "eraser") {
-            currentTool = "pen";
-            updateToolLabel();
-        }
-    }
-
-    function changeSize(val) {
-        brushSize = parseInt(val, 10);
-        document.getElementById("sizeLabel").innerText = brushSize;
-    }
-
-    function usePen() {
-        currentTool = "pen";
-        brushColor = document.getElementById("colorPicker").value;
-        updateToolLabel();
-    }
-
-    function useMarker() {
-        currentTool = "marker";
-        brushColor = document.getElementById("colorPicker").value;
-        updateToolLabel();
-    }
-
-    function useSpray() {
-        currentTool = "spray";
-        brushColor = document.getElementById("colorPicker").value;
-        updateToolLabel();
-    }
-
-    function useLine() {
-        currentTool = "line";
-        brushColor = document.getElementById("colorPicker").value;
-        updateToolLabel();
-    }
-
-    function useRect() {
-        currentTool = "rect";
-        brushColor = document.getElementById("colorPicker").value;
-        updateToolLabel();
-    }
-
-    function useCircle() {
-        currentTool = "circle";
-        brushColor = document.getElementById("colorPicker").value;
-        updateToolLabel();
-    }
-
-    function useFill() {
-        currentTool = "fill";
-        brushColor = document.getElementById("colorPicker").value;
-        updateToolLabel();
-    }
-
-    function useText() {
-        currentTool = "text";
-        brushColor = document.getElementById("colorPicker").value;
-        updateToolLabel();
-    }
-
-    function usePicker() {
-        currentTool = "picker";
-        updateToolLabel();
-    }
-
-    function useEraser() {
-        currentTool = "eraser";
-        brushColor = bgColor;
-        updateToolLabel();
-    }
-
-    function rgbToHex(r, g, b) {
-        return "#" + [r, g, b].map(function (c) {
-            var hex = c.toString(16);
-            return hex.length === 1 ? "0" + hex : hex;
-        }).join("");
-    }
-
-    function hexToRgb(hex) {
-        var clean = hex.replace("#", "");
-        return [
-            parseInt(clean.substring(0, 2), 16),
-            parseInt(clean.substring(2, 4), 16),
-            parseInt(clean.substring(4, 6), 16)
-        ];
-    }
-
-    function floodFill(x, y, fillRgb) {
-        var imgData = ctx.getImageData(0, 0, canvas.width, canvas.height);
-        var data = imgData.data;
-        var w = canvas.width;
-        var h = canvas.height;
-        var startIdx = (y * w + x) * 4;
-        var sr = data[startIdx];
-        var sg = data[startIdx + 1];
-        var sb = data[startIdx + 2];
-
-        if (sr === fillRgb[0] && sg === fillRgb[1] && sb === fillRgb[2]) return;
-
-        var stack = [[x, y]];
-        while (stack.length > 0) {
-            var pos = stack.pop();
-            var px = pos[0];
-            var py = pos[1];
-            if (px < 0 || px >= w || py < 0 || py >= h) continue;
-
-            var idx = (py * w + px) * 4;
-            if (Math.abs(data[idx] - sr) <= 25 &&
-                Math.abs(data[idx + 1] - sg) <= 25 &&
-                Math.abs(data[idx + 2] - sb) <= 25) {
-                data[idx] = fillRgb[0];
-                data[idx + 1] = fillRgb[1];
-                data[idx + 2] = fillRgb[2];
-                data[idx + 3] = 255;
-
-                stack.push([px + 1, py]);
-                stack.push([px - 1, py]);
-                stack.push([px, py + 1]);
-                stack.push([px, py - 1]);
-            }
-        }
-        ctx.putImageData(imgData, 0, 0);
-    }
-
-    function sprayDots(x, y) {
-        var radius = Math.max(8, brushSize * 2);
-        var density = Math.max(15, brushSize * 3);
-        ctx.fillStyle = brushColor;
-        for (var i = 0; i < density; i++) {
-            var angle = Math.random() * Math.PI * 2;
-            var dist = Math.random() * radius;
-            var dx = x + Math.cos(angle) * dist;
-            var dy = y + Math.sin(angle) * dist;
-            ctx.fillRect(dx, dy, 1.5, 1.5);
-        }
-    }
-
-    function clearBoard() {
-        ctx.fillStyle = bgColor;
-        ctx.fillRect(0, 0, canvas.width, canvas.height);
-        saveState();
-    }
-
-    function saveImage() {
-        var link = document.createElement("a");
-        link.download = "simple-draw.png";
-        link.href = canvas.toDataURL("image/png");
-        link.click();
-    }
-
-    document.addEventListener("keydown", function (e) {
-        if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "z") {
-            e.preventDefault();
-            undoStroke();
-        } else if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "y") {
-            e.preventDefault();
-            redoStroke();
-        }
-    });
-
-    canvas.onmousedown = function (e) {
-        if (currentTool === "picker") {
-            var pixel = ctx.getImageData(e.offsetX, e.offsetY, 1, 1).data;
-            var pickedHex = rgbToHex(pixel[0], pixel[1], pixel[2]);
-            setPreset(pickedHex);
-            currentTool = "pen";
-            updateToolLabel();
-            return;
-        }
-        if (currentTool === "fill") {
-            floodFill(Math.floor(e.offsetX), Math.floor(e.offsetY), hexToRgb(brushColor));
-            saveState();
-            return;
-        }
-        if (currentTool === "text") {
-            var userText = prompt("Enter text to place on canvas:");
-            if (userText && userText.trim() !== "") {
-                var fontSize = Math.max(14, brushSize * 3);
-                ctx.fillStyle = brushColor;
-                ctx.font = fontSize + "px Arial, sans-serif";
-                ctx.fillText(userText, e.offsetX, e.offsetY);
-                saveState();
-            }
-            return;
-        }
-        isDrawing = true;
-        startX = e.offsetX;
-        startY = e.offsetY;
-        snapshot = ctx.getImageData(0, 0, canvas.width, canvas.height);
-        if (currentTool === "spray") {
-            sprayDots(startX, startY);
-            return;
-        }
-        ctx.beginPath();
-        ctx.moveTo(startX, startY);
-    };
-
-    canvas.onmousemove = function (e) {
-        if (!isDrawing) return;
-        var shouldFill = document.getElementById("fillCheck").checked;
-        ctx.globalAlpha = 1.0;
-        ctx.strokeStyle = brushColor;
-        ctx.fillStyle = brushColor;
-        ctx.lineWidth = brushSize;
-        ctx.lineCap = "round";
-
-        if (currentTool === "marker") {
-            ctx.globalAlpha = 0.25;
-            ctx.lineWidth = Math.max(12, brushSize * 2);
-            ctx.lineCap = "square";
-            ctx.lineTo(e.offsetX, e.offsetY);
-            ctx.stroke();
-            ctx.globalAlpha = 1.0;
-        } else if (currentTool === "spray") {
-            sprayDots(e.offsetX, e.offsetY);
-        } else if (currentTool === "line") {
-            ctx.putImageData(snapshot, 0, 0);
-            ctx.beginPath();
-            ctx.moveTo(startX, startY);
-            ctx.lineTo(e.offsetX, e.offsetY);
-            ctx.stroke();
-        } else if (currentTool === "rect") {
-            ctx.putImageData(snapshot, 0, 0);
-            if (shouldFill) {
-                ctx.fillRect(startX, startY, e.offsetX - startX, e.offsetY - startY);
-            } else {
-                ctx.strokeRect(startX, startY, e.offsetX - startX, e.offsetY - startY);
-            }
-        } else if (currentTool === "circle") {
-            ctx.putImageData(snapshot, 0, 0);
-            var rx = Math.abs(e.offsetX - startX) / 2;
-            var ry = Math.abs(e.offsetY - startY) / 2;
-            var cx = Math.min(startX, e.offsetX) + rx;
-            var cy = Math.min(startY, e.offsetY) + ry;
-            ctx.beginPath();
-            ctx.ellipse(cx, cy, rx, ry, 0, 0, Math.PI * 2);
-            if (shouldFill) {
-                ctx.fill();
-            } else {
-                ctx.stroke();
-            }
-        } else {
-            ctx.lineTo(e.offsetX, e.offsetY);
-            ctx.stroke();
-        }
-    };
-
-    canvas.onmouseup = function () {
-        if (isDrawing) {
-            isDrawing = false;
-            ctx.globalAlpha = 1.0;
-            saveState();
-        }
-    };
-
-    canvas.onmouseleave = function () {
-        if (isDrawing) {
-            isDrawing = false;
-            ctx.globalAlpha = 1.0;
-            saveState();
-        }
-    };
-</script>
-
-</html> <!--Code is Ended, Byee.-->
+</html>
