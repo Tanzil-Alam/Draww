@@ -48,4 +48,4 @@ For Watching the demo, go to - https://tanzil-alam.github.io/Draww/
 
 # Image
 
-<img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/60f8fdb5-baaf-4a7c-aeda-640e52fca031" />
+<img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/53597550-c096-4de8-92e0-8372c4662391" />
